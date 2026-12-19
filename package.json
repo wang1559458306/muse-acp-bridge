@@ -1,0 +1,7 @@
+{
+  "name": "muse-acp",
+  "version": "0.1.0",
+  "bin": {
+    "muse-acp": "index.js"
+  }
+}
