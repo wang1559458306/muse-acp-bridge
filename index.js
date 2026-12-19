@@ -37,9 +37,11 @@ rl.on('line', async (line)=>{
   let msg; try{ msg=JSON.parse(line); }catch(e){ return; }
   const {method,id,params} = msg;
   if(method==="initialize"){
-    send({jsonrpc:"2.0",id,result:{protocolVersion:(params&&params.protocolVersion)||1,agentCapabilities:{loadSession:false},agentInfo:{name:"muse",title:"Muse",version:"0.1.0"}}});
+    send({jsonrpc:"2.0",id,result:{protocolVersion:(params&&params.protocolVersion)||1,agentCapabilities:{loadSession:true},agentInfo:{name:"muse",title:"Muse",version:"0.1.0"}}});
   } else if(method==="session/new"){
     send({jsonrpc:"2.0",id,result:{sessionId:crypto.randomUUID()}});
+  } else if(method==="session/load"||method==="session/resume"){
+    send({jsonrpc:"2.0",id,result:{sessionId:(params&&params.sessionId)||crypto.randomUUID()}});
   } else if(method==="session/prompt"){
     const sid=params.sessionId||"";
     const text=(params.prompt||[]).filter(b=>b.type==="text").map(b=>b.text||"").join("");
