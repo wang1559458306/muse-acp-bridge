@@ -7,11 +7,11 @@ function send(o){ process.stdout.write(JSON.stringify(o)+"\n"); }
 async function ask(text){
   const id = crypto.randomUUID().replace(/-/g,'');
   let reply = null;
-  const deadline = Date.now()+600000;
+  const deadline = Date.now()+1800000;
   const listen = (async()=>{
     while(Date.now()<deadline && !reply){
       try{
-        const r = await fetch(`${BASE}/${TOPIC}-resp/json?since=3m&poll=1`,{headers:{'User-Agent':'muse-acp/0.1'}});
+        const r = await fetch(`${BASE}/${TOPIC}-resp/json?since=30m&poll=1`,{headers:{'User-Agent':'muse-acp/0.1'}});
         const body = await r.text();
         for(const line of body.split("\n")){
           if(!line.trim()) continue;
